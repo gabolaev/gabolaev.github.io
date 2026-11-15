@@ -205,6 +205,8 @@ li + li {
     display: flex;
     height: 1rem;
     margin: 2rem 0 .6rem;
+    border-radius: 999px;
+    overflow: hidden;
 }
 
 .strip i {
