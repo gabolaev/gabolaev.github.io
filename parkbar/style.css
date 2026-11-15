@@ -1,0 +1,310 @@
+/* ParkBar pages. Loaded only by /parkbar/, so nothing here reaches the
+   home page; the tokens and type follow styles/main.css. */
+:root {
+    --paper: #fff;
+    --ink: #111110;
+    --quiet: #8c8c88;
+    --frame: #f0f0ef;
+    --rule: #e4e4e1;
+
+    /* The app's own status colours, light shades. */
+    --free: #35a775;
+    --paid: #e2a830;
+    --no-parking: #cf4649;
+    --ev: #3f7fe0;
+    --reserved: #9ea8aa;
+
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --ease: cubic-bezier(.2, .8, .25, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --paper: #0e0e0d;
+        --ink: #f2f2ef;
+        --frame: #1b1b19;
+        --rule: #262624;
+
+        --free: #4dcb95;
+        --paid: #ecc251;
+        --no-parking: #d24b4d;
+        --ev: #5590e7;
+        --reserved: #8a9a9c;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--paper);
+    color-scheme: light dark;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    letter-spacing: -.006em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.page {
+    width: min(100%, 40rem);
+    margin: 0 auto;
+    padding: clamp(1.25rem, 5vw, 3rem) 1rem clamp(3rem, 8vw, 5rem);
+}
+
+a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .25em;
+    text-decoration-color: var(--quiet);
+    transition: color .18s var(--ease), text-decoration-color .18s var(--ease);
+}
+
+a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* The small voice: back link, language switch, dates, legend. */
+.bar,
+.legend,
+.stamp {
+    font-family: var(--mono);
+    font-size: .75rem;
+    letter-spacing: .02em;
+    color: var(--quiet);
+}
+
+.bar {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(2.5rem, 9vw, 4.5rem);
+}
+
+.bar a,
+.legend a {
+    color: var(--quiet);
+    text-decoration-color: transparent;
+}
+
+.bar a:hover,
+.bar a[aria-current="true"] {
+    color: var(--ink);
+}
+
+.bar a:hover {
+    text-decoration-color: currentColor;
+}
+
+.lang {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Hero */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero img {
+    flex: none;
+    width: 4rem;
+    height: 4rem;
+    /* the iOS icon outline: continuous corners, not a plain radius */
+    -webkit-mask: url(squircle.svg) center / 100% 100% no-repeat;
+    mask: url(squircle.svg) center / 100% 100% no-repeat;
+    background: var(--frame);
+}
+
+.hero__name {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+}
+
+.hero__role {
+    display: block;
+    font-weight: 500;
+    color: var(--quiet);
+}
+
+h1 {
+    margin: 0 0 .75rem;
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+}
+
+h2 {
+    margin: 3rem 0 .5rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -.022em;
+}
+
+h3 {
+    margin: 1.5rem 0 .25rem;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+}
+
+p,
+ul {
+    margin: 0 0 .9rem;
+}
+
+ul {
+    padding-left: 1.1rem;
+}
+
+li + li {
+    margin-top: .5rem;
+}
+
+.lead {
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--quiet);
+    font-weight: 500;
+}
+
+.quiet {
+    color: var(--quiet);
+}
+
+/* The status colours, as a strip like the one under the photographs on
+   the home page. */
+.strip {
+    display: flex;
+    height: 1rem;
+    margin: 2rem 0 .6rem;
+}
+
+.strip i {
+    flex: 1;
+}
+
+.strip i:nth-child(1) { background: var(--free); }
+.strip i:nth-child(2) { background: var(--paid); }
+.strip i:nth-child(3) { background: var(--no-parking); }
+.strip i:nth-child(4) { background: var(--ev); }
+.strip i:nth-child(5) { background: var(--reserved); }
+
+.legend {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.legend li {
+    flex: 1;
+    margin: 0;
+}
+
+.note {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background: var(--frame);
+}
+
+.note p:last-child {
+    margin-bottom: 0;
+}
+
+.stamp {
+    margin: 0 0 1.5rem;
+}
+
+hr {
+    margin: 4rem 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+}
+
+footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+    font-size: .8125rem;
+    color: var(--quiet);
+}
+
+footer a {
+    color: var(--quiet);
+}
+
+footer a:hover {
+    color: var(--ink);
+}
+
+/* One language at a time once the script has picked one; without it both
+   stay on the page, one after the other. */
+.show-en [data-lang="de"],
+.show-de [data-lang="en"],
+.show-en hr.lang-split,
+.show-de hr.lang-split {
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes fade {
+        from { opacity: 0 }
+        to { opacity: 1 }
+    }
+
+    .page > * {
+        animation: fade .5s var(--ease) both;
+    }
+
+    .page > :nth-child(2) { animation-delay: .06s }
+    .page > :nth-child(3) { animation-delay: .12s }
+    .page > :nth-child(n+4) { animation-delay: .18s }
+
+    .strip i {
+        animation: fade .4s var(--ease) both;
+    }
+
+    .strip i:nth-child(1) { animation-delay: .24s }
+    .strip i:nth-child(2) { animation-delay: .29s }
+    .strip i:nth-child(3) { animation-delay: .34s }
+    .strip i:nth-child(4) { animation-delay: .39s }
+    .strip i:nth-child(5) { animation-delay: .44s }
+}
+
+@media (max-width: 30rem) {
+    body {
+        font-size: .9375rem;
+    }
+
+    .legend {
+        font-size: .6875rem;
+    }
+}

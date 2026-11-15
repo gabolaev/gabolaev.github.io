@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ParkBar</title>
+    <meta name="description" content="ParkBar shows street parking in seven German cities kerb by kerb: free, paid and until when, no stopping, EV-only.">
+    <link rel="canonical" href="https://gabolaev.com/parkbar/">
+    <meta property="og:url" content="https://gabolaev.com/parkbar/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ParkBar">
+    <meta property="og:description" content="Where you can park right now. Street parking, kerb by kerb.">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="favicon.svg">
+    <link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+    <main class="page">
+        <nav class="bar" aria-label="Site">
+            <a href="/">gabolaev.com</a>
+            <span class="lang"><a href="#en" hreflang="en">English</a><a href="#de" hreflang="de">Deutsch</a></span>
+        </nav>
+
+        <div class="hero">
+            <img src="icon.svg" width="1024" height="1024" alt="">
+            <div>
+                <span class="hero__name">ParkBar</span>
+                <span class="hero__role" data-lang="en">Coming soon to the App Store</span>
+                <span class="hero__role" data-lang="de" lang="de">Bald im App Store</span>
+            </div>
+        </div>
+
+        <section id="en" data-lang="en">
+            <h1>Where can I park right now?</h1>
+            <p class="lead">ParkBar shows street parking kerb by kerb and tells you at a glance whether it's free, paid and until when, no stopping, EV-only or reserved.</p>
+
+            <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <ul class="legend" aria-hidden="true"><li>Free</li><li>Paid</li><li>No stopping</li><li>EV</li><li>Reserved</li></ul>
+
+            <h2>Support</h2>
+            <p>Found a wrong street, a bug, or have an idea? Write to <a href="mailto:parkbar@gabolaev.com">parkbar@gabolaev.com</a>. Please include the street name and, if you can, a photo of the sign.</p>
+
+            <h2>Questions</h2>
+            <h3>Is ParkBar free?</h3>
+            <p>Yes. No account, no ads, no tracking.</p>
+            <h3>How accurate is it?</h3>
+            <p>The data comes from OpenStreetMap, FixMyCity's TILDA street parking export and the cities' own open data. It is good but not perfect, and rules change. The signs on the street always take precedence.</p>
+            <h3>Which cities?</h3>
+            <p>Berlin, Hamburg, Munich, Cologne, Potsdam, Karlsruhe and Heidelberg.</p>
+            <h3>Does it work offline?</h3>
+            <p>Yes, once a city's parking data has downloaded it stays on your iPhone. Newer data downloads in the background. The base map needs a connection.</p>
+            <h3>Do you see my location?</h3>
+            <p>No. Your location stays on your iPhone. See the <a href="privacy.html#en">privacy policy</a>.</p>
+        </section>
+
+        <hr class="lang-split">
+
+        <section id="de" data-lang="de" lang="de">
+            <h1>Wo kann ich gerade parken?</h1>
+            <p class="lead">ParkBar zeigt Straßenparkplätze Bordstein für Bordstein und sagt dir auf einen Blick, ob du kostenlos parkst, zahlst und bis wann, ob Halteverbot gilt oder der Platz für E-Autos reserviert ist.</p>
+
+            <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <ul class="legend" aria-hidden="true"><li>Frei</li><li>Bezahlt</li><li>Halteverbot</li><li>E-Auto</li><li>Reserviert</li></ul>
+
+            <h2>Support</h2>
+            <p>Falsche Straße entdeckt, einen Fehler gefunden oder eine Idee? Schreib an <a href="mailto:parkbar@gabolaev.com">parkbar@gabolaev.com</a>. Bitte nenn die Straße und schick, wenn möglich, ein Foto vom Schild mit.</p>
+
+            <h2>Fragen</h2>
+            <h3>Ist ParkBar kostenlos?</h3>
+            <p>Ja. Kein Konto, keine Werbung, kein Tracking.</p>
+            <h3>Wie genau sind die Daten?</h3>
+            <p>Die Daten stammen aus OpenStreetMap, dem TILDA-Straßenparken-Export von FixMyCity und den offenen Daten der Städte. Sie sind gut, aber nicht fehlerfrei, und Regeln ändern sich. Es gelten immer die Schilder vor Ort.</p>
+            <h3>Welche Städte?</h3>
+            <p>Berlin, Hamburg, München, Köln, Potsdam, Karlsruhe und Heidelberg.</p>
+            <h3>Funktioniert die App offline?</h3>
+            <p>Ja, sobald die Parkdaten einer Stadt geladen sind, bleiben sie auf deinem iPhone. Neuere Daten lädt sie im Hintergrund. Die Grundkarte braucht eine Verbindung.</p>
+            <h3>Siehst du meinen Standort?</h3>
+            <p>Nein. Dein Standort bleibt auf deinem iPhone. Mehr in der <a href="privacy.html#de">Datenschutzerklärung</a>.</p>
+        </section>
+
+        <footer>
+            <p><a href="privacy.html#en">Privacy policy</a> · <a href="privacy.html#de" hreflang="de">Datenschutzerklärung</a></p>
+            <p>Street parking data © OpenStreetMap contributors, FixMyCity (ODbL). City data: SenMVKU Berlin, Stadt Köln (DL-DE Zero 2.0); Hamburg LBV and BVM, Landeshauptstadt München (DL-DE BY 2.0); Stadt Karlsruhe, Stadt Heidelberg via MobiData BW (CC BY 4.0); Potsdam fees from the city's parking fee ordinance. Base map © OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.</p>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            var root = document.documentElement,
+                links = document.querySelectorAll('.lang a');
+    
+            function pick() {
+                var h = location.hash.slice(1);
+                if (h === 'de' || h.indexOf('de-') === 0) return 'de';
+                if (h === 'en' || h.indexOf('en-') === 0) return 'en';
+                try {
+                    var saved = localStorage.getItem('parkbar-lang');
+                    if (saved === 'de' || saved === 'en') return saved;
+                } catch (e) { }
+                return /^de\b/i.test(navigator.language || '') ? 'de' : 'en';
+            }
+    
+            function apply(lang) {
+                root.classList.remove('show-en', 'show-de');
+                root.classList.add('show-' + lang);
+                root.lang = lang;
+                for (var i = 0; i < links.length; i++) {
+                    links[i].setAttribute('aria-current', links[i].hash === '#' + lang ? 'true' : 'false');
+                }
+            }
+    
+            apply(pick());
+    
+            for (var i = 0; i < links.length; i++) {
+                links[i].addEventListener('click', function (e) {
+                    var lang = this.hash.slice(1);
+                    e.preventDefault();
+                    try { localStorage.setItem('parkbar-lang', lang); } catch (err) { }
+                    history.replaceState(null, '', '#' + lang);
+                    apply(lang);
+                    window.scrollTo(0, 0);
+                });
+            }
+    
+            window.addEventListener('hashchange', function () { apply(pick()); });
+        })();
+    </script>
+</body>
+
+</html>

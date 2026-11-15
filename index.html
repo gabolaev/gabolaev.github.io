@@ -25,15 +25,7 @@
     <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2210 0 100 100%22><text y=%22.90em%22 font-size=%2290%22>🧤</text></svg>">
-    <link rel="stylesheet" href="styles/main.css?v=b3e70f52a9">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E990JJRW29"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-E990JJRW29');
-    </script>
+    <link rel="stylesheet" href="styles/main.css?v=49559b75c4">
 </head>
 
 <body>
@@ -186,6 +178,8 @@
                 </div>
 
                 <nav class="label__links" aria-label="Elsewhere">
+                    <button class="label__projects" id="open-projects" type="button"
+                        aria-haspopup="dialog">Projects</button>
                     <a href="https://linkedin.com/in/gabolaev">LinkedIn</a>
                     <a href="https://github.com/gabolaev">GitHub</a>
                     <a href="mailto:george@gabolaev.com">Email</a>
@@ -199,6 +193,62 @@
         <button class="sheet__close" id="close-sheet" type="button">close</button>
         <div class="grid" id="grid"></div>
     </div>
+
+    <div class="sheet" id="projects" role="dialog" aria-modal="true" aria-label="Projects" aria-hidden="true">
+        <button class="sheet__close" id="close-projects" type="button">close</button>
+        <ul class="projects">
+            <li>
+                <a class="project" href="parkbar/">
+                    <img class="project__icon" src="parkbar/icon.svg" width="1024" height="1024"
+                        alt="">
+                    <span class="project__text">
+                        <span class="project__name">ParkBar</span>
+                        <span class="project__role">Street parking, kerb by kerb. iPhone app.</span>
+                    </span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        (function () {
+            var sheet = document.getElementById('projects'),
+                opener = document.getElementById('open-projects'),
+                closer = document.getElementById('close-projects'),
+                byKeyboard = false;
+
+            if (!sheet || !opener || !closer) return;
+
+            function open() {
+                sheet.classList.add('is-open');
+                sheet.setAttribute('aria-hidden', 'false');
+                document.body.classList.add('is-browsing');
+                requestAnimationFrame(function () { closer.focus(); });
+            }
+
+            function close() {
+                sheet.classList.remove('is-open');
+                sheet.setAttribute('aria-hidden', 'true');
+                document.body.classList.remove('is-browsing');
+                if (byKeyboard) opener.focus();
+            }
+
+            opener.addEventListener('click', function (e) {
+                byKeyboard = e.detail === 0;
+                open();
+            });
+            closer.addEventListener('click', close);
+            sheet.addEventListener('click', function (e) {
+                if (e.target === sheet) close();
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && sheet.classList.contains('is-open')) {
+                    byKeyboard = true;
+                    close();
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

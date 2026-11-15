@@ -227,6 +227,62 @@ body.is-browsing {
     transition: opacity .18s var(--ease);
 }
 
+/* Projects: the same sheet as the photographs, holding a short list set
+   like the label under the frame. */
+.projects {
+    width: min(100%, 24rem);
+    margin: auto;
+    padding: 0;
+    list-style: none;
+}
+
+.projects li + li {
+    margin-top: 1.5rem;
+}
+
+.project {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.project__icon {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    /* the iOS icon outline: continuous corners, not a plain radius */
+    -webkit-mask: url(../parkbar/squircle.svg) center / 100% 100% no-repeat;
+    mask: url(../parkbar/squircle.svg) center / 100% 100% no-repeat;
+    background: var(--frame);
+}
+
+.project__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.project__name {
+    font-weight: 700;
+    letter-spacing: -.022em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: transparent;
+    text-underline-offset: .32em;
+    transition: text-decoration-color .18s var(--ease);
+}
+
+.project__role {
+    font-weight: 500;
+    color: var(--quiet);
+}
+
+.project:hover .project__name,
+.project:focus-visible .project__name {
+    text-decoration-color: currentColor;
+}
+
 .thumb:hover img,
 .thumb:focus-visible img {
     opacity: 1;
@@ -236,6 +292,15 @@ body.is-browsing {
     .sheet.is-open .thumb {
         animation: fade .45s var(--ease) both;
         animation-delay: calc(.15s + var(--i, 0) * 22ms);
+    }
+
+    .sheet.is-open .projects li {
+        animation: fade .45s var(--ease) both;
+        animation-delay: .15s;
+    }
+
+    .sheet.is-open .projects li + li {
+        animation-delay: .22s;
     }
 }
 
@@ -259,7 +324,8 @@ body.is-browsing {
 }
 
 .label__role,
-.label__links a {
+.label__links a,
+.label__projects {
     font-weight: 500;
     color: var(--quiet);
 }
@@ -270,7 +336,28 @@ body.is-browsing {
     text-align: right;
 }
 
-.label__links a {
+.label__projects {
+    margin: 0 0 .35rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    -webkit-appearance: none;
+    appearance: none;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    text-align: right;
+    cursor: pointer;
+}
+
+/* The way in to the projects sits level with the name, in the name's ink. */
+.label__links .label__projects {
+    color: var(--ink);
+}
+
+.label__links a,
+.label__projects {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: transparent;
@@ -278,7 +365,8 @@ body.is-browsing {
     transition: color .18s var(--ease), text-decoration-color .18s var(--ease);
 }
 
-.label__links a:hover {
+.label__links a:hover,
+.label__projects:hover {
     color: var(--ink);
     text-decoration-color: currentColor;
 }
@@ -303,7 +391,7 @@ body.is-browsing {
 
     .work.is-armed .label__name,
     .work.is-armed .label__role,
-    .work.is-armed .label__links a,
+    .work.is-armed .label__links > *,
     .work.is-armed .strip i,
     .work.is-ready .work__img,
     .work.is-ready .meta span {
@@ -354,19 +442,19 @@ body.is-browsing {
         animation-delay: .49s
     }
 
-    .work.is-armed .label__links a:nth-child(1) {
+    .work.is-armed .label__links > :nth-child(1) {
         animation-delay: .56s
     }
 
-    .work.is-armed .label__links a:nth-child(2) {
+    .work.is-armed .label__links > :nth-child(2) {
         animation-delay: .62s
     }
 
-    .work.is-armed .label__links a:nth-child(3) {
+    .work.is-armed .label__links > :nth-child(3) {
         animation-delay: .68s
     }
 
-    .work.is-armed .label__links a:nth-child(4) {
+    .work.is-armed .label__links > :nth-child(4) {
         animation-delay: .74s
     }
 

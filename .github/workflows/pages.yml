@@ -62,6 +62,7 @@ jobs:
           cp CNAME _site/ 2>/dev/null || true
           cp -R styles _site/
           cp -R img _site/
+          cp -R parkbar _site/
           du -sh _site
 
       - uses: actions/configure-pages@v5
