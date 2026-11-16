@@ -7,13 +7,6 @@
     --frame: #f0f0ef;
     --rule: #e4e4e1;
 
-    /* The app's own status colours, light shades. */
-    --free: #35a775;
-    --paid: #e2a830;
-    --no-parking: #cf4649;
-    --ev: #3f7fe0;
-    --reserved: #9ea8aa;
-
     --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     --ease: cubic-bezier(.2, .8, .25, 1);
 }
@@ -24,12 +17,6 @@
         --ink: #f2f2ef;
         --frame: #1b1b19;
         --rule: #262624;
-
-        --free: #4dcb95;
-        --paid: #ecc251;
-        --no-parking: #d24b4d;
-        --ev: #5590e7;
-        --reserved: #8a9a9c;
     }
 }
 
@@ -84,9 +71,8 @@ a:hover {
     text-decoration-color: currentColor;
 }
 
-/* The small voice: back link, language switch, dates, legend. */
+/* The small voice: back link, language switch, dates. */
 .bar,
-.legend,
 .stamp {
     font-family: var(--mono);
     font-size: .75rem;
@@ -101,8 +87,7 @@ a:hover {
     margin-bottom: clamp(2.5rem, 9vw, 4.5rem);
 }
 
-.bar a,
-.legend a {
+.bar a {
     color: var(--quiet);
     text-decoration-color: transparent;
 }
@@ -199,38 +184,6 @@ li + li {
     color: var(--quiet);
 }
 
-/* The status colours, as a strip like the one under the photographs on
-   the home page. */
-.strip {
-    display: flex;
-    height: 1rem;
-    margin: 2rem 0 .6rem;
-    border-radius: 999px;
-    overflow: hidden;
-}
-
-.strip i {
-    flex: 1;
-}
-
-.strip i:nth-child(1) { background: var(--free); }
-.strip i:nth-child(2) { background: var(--paid); }
-.strip i:nth-child(3) { background: var(--no-parking); }
-.strip i:nth-child(4) { background: var(--ev); }
-.strip i:nth-child(5) { background: var(--reserved); }
-
-.legend {
-    display: flex;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.legend li {
-    flex: 1;
-    margin: 0;
-}
-
 .note {
     margin: 1.5rem 0;
     padding: 1rem 1.25rem;
@@ -289,24 +242,10 @@ footer a:hover {
     .page > :nth-child(2) { animation-delay: .06s }
     .page > :nth-child(3) { animation-delay: .12s }
     .page > :nth-child(n+4) { animation-delay: .18s }
-
-    .strip i {
-        animation: fade .4s var(--ease) both;
-    }
-
-    .strip i:nth-child(1) { animation-delay: .24s }
-    .strip i:nth-child(2) { animation-delay: .29s }
-    .strip i:nth-child(3) { animation-delay: .34s }
-    .strip i:nth-child(4) { animation-delay: .39s }
-    .strip i:nth-child(5) { animation-delay: .44s }
 }
 
 @media (max-width: 30rem) {
     body {
         font-size: .9375rem;
-    }
-
-    .legend {
-        font-size: .6875rem;
     }
 }
