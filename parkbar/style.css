@@ -180,6 +180,21 @@ li + li {
     font-weight: 500;
 }
 
+/* The App Store badge: Apple's own artwork, kept at its proportions. */
+.store {
+    margin: 1.5rem 0 0;
+}
+
+.store a {
+    display: inline-block;
+    line-height: 0;
+}
+
+.store img {
+    width: auto;
+    height: 2.75rem;
+}
+
 .quiet {
     color: var(--quiet);
 }
