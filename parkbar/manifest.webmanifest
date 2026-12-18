@@ -1,0 +1,25 @@
+{
+    "name": "ParkBar",
+    "short_name": "ParkBar",
+    "start_url": "./",
+    "scope": "./",
+    "display": "browser",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff",
+    "icons": [
+        { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+        { "src": "apple-touch-icon-180.png", "sizes": "180x180", "type": "image/png" }
+    ],
+    "related_applications": [
+        {
+            "platform": "play",
+            "url": "https://play.google.com/store/apps/details?id=com.gabolaev.parkbar",
+            "id": "com.gabolaev.parkbar"
+        },
+        {
+            "platform": "itunes",
+            "url": "https://apps.apple.com/app/id6835149417"
+        }
+    ],
+    "prefer_related_applications": true
+}

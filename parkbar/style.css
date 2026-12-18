@@ -180,8 +180,12 @@ li + li {
     font-weight: 500;
 }
 
-/* The App Store badge: Apple's own artwork, kept at its proportions. */
+/* The App Store and Google Play badges: each store's own artwork, kept at
+   its proportions and at the same height, side by side. */
 .store {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
     margin: 1.5rem 0 0;
 }
 
